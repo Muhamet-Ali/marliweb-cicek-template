@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marliweb Çiçekçilik — Aynı Gün Çiçek Siparişi (Demo Şablon)</title>
+<meta name="description" content="Marliweb çiçek satış sitesi demo şablonu. Ürün, detay, sepet ve sipariş adımları tek dosyada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#7d1f3c; --wine-d:#5e1529; --wine-l:#f7e8ed; --rose:#c2456b;
+  --cream:#fbf7f3; --paper:#ffffff; --ink:#231a1d; --muted:#7a6e72; --line:#eee3e6;
+  --green:#2f8a57; --gold:#c9a14a;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Poppins',system-ui,sans-serif; --script:'Dancing Script',cursive;
+  --r:14px; --shadow:0 8px 30px rgba(60,20,35,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.serif{font-family:var(--serif)}
+.hidden{display:none!important}
+
+/* top bar + header */
+.topbar{background:var(--wine);color:#fff;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:8px 10px}
+.topbar span{opacity:.75;font-weight:400;margin:0 8px}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr{display:flex;align-items:center;gap:16px;height:72px}
+.iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;position:relative;transition:.2s}
+.iconbtn:hover{background:var(--wine-l);color:var(--wine)}
+.iconbtn svg{width:21px;height:21px}
+.badge{position:absolute;top:2px;right:0;background:var(--wine);color:#fff;font-size:10px;font-weight:600;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.logo{display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo svg{width:40px;height:40px}
+.logo .lt{position:relative;line-height:1}
+.logo .lt b{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--ink);letter-spacing:.01em}
+.logo .lt b i{font-style:normal;color:var(--wine)}
+.logo .lt small{position:absolute;top:-10px;right:-6px;font-family:var(--script);color:var(--gold);font-size:15px}
+nav.main{display:flex;gap:4px}
+nav.main a{padding:8px 12px;border-radius:20px;font-size:13px;font-weight:500;color:#4a3d42}
+nav.main a:hover,nav.main a.on{background:var(--wine-l);color:var(--wine)}
+.hdr-r{display:flex;align-items:center;gap:2px}
+.phone{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;color:var(--wine);padding:0 10px}
+.menu-btn{display:none}
+@media (max-width:1080px){nav.main{display:none}.menu-btn{display:grid}.phone span{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:10px;font-weight:500;font-size:14px;transition:.2s;white-space:nowrap}
+.btn-wine{background:var(--wine);color:#fff}.btn-wine:hover{background:var(--wine-d)}
+.btn-ghost{border:1px solid rgba(255,255,255,.6);color:#fff}.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-line{border:1px solid var(--line);background:#fff}.btn-line:hover{border-color:var(--wine);color:var(--wine)}
+.btn-wa{background:#25d366;color:#fff}.btn-wa:hover{background:#1eb757}
+.btn-block{width:100%}
+
+/* hero */
+.hero{position:relative;min-height:520px;display:flex;align-items:center;overflow:hidden;background:#3a0d1c}
+.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center right}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(58,10,28,.95) 0%,rgba(80,15,38,.75) 40%,rgba(80,15,38,0) 75%)}
+.hero .in{position:relative;color:#fff;max-width:520px;padding:60px 0}
+.hero .eyebrow{font-family:var(--serif);font-style:italic;font-size:20px;opacity:.9}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(52px,8vw,96px);line-height:.95;margin:10px 0 18px}
+.hero h1 em{display:block;font-style:italic;font-weight:600}
+.hero p{font-size:15px;opacity:.9;margin-bottom:28px;max-width:420px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:5px;height:5px;background:#fff;border-radius:50%;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(560px) translateX(30px)}}
+
+/* trust */
+.trust{background:#fff;border-bottom:1px solid var(--line)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust div.t{display:flex;gap:12px;align-items:center;padding:20px 14px}
+.trust svg{width:26px;height:26px;color:var(--wine);flex:none}
+.trust b{display:block;font-size:13px;font-weight:600}
+.trust small{color:var(--muted);font-size:12px}
+@media (max-width:800px){.trust .wrap{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+section.blk{padding:56px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;gap:20px}
+.kicker{color:var(--rose);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.sh h2{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1.1}
+.sh a.more{color:var(--wine);font-weight:500;font-size:13px}
+.sh a.more:hover{text-decoration:underline}
+
+/* collections */
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.col{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1/1.05;cursor:pointer;background:#ddd}
+.col img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.col:hover img{transform:scale(1.06)}
+.col::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(30,8,16,.78))}
+.col .cap{position:absolute;left:18px;bottom:16px;z-index:1;color:#fff}
+.col .cap b{font-family:var(--serif);font-size:24px;font-weight:600;display:block;line-height:1.1}
+.col .cap small{font-size:12px;opacity:.85}
+@media (max-width:900px){.cols{grid-template-columns:repeat(2,1fr)}}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:720px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 1px 0 var(--line);border:1px solid var(--line);transition:.25s;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.card .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#f1ebe7}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.05)}
+.card .tag{position:absolute;left:10px;top:10px;background:var(--wine);color:#fff;font-size:10px;font-weight:600;letter-spacing:.06em;padding:4px 9px;border-radius:20px;text-transform:uppercase}
+.card .tag.g{background:var(--gold)}
+.card .fav{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.card .fav svg{width:17px;height:17px}
+.card .fav.on{color:var(--rose)}.card .fav.on svg{fill:currentColor}
+.card .qa{position:absolute;left:10px;right:10px;bottom:10px;opacity:0;transform:translateY(8px);transition:.25s}
+.card:hover .qa{opacity:1;transform:none}
+.card .qa .btn{width:100%;padding:10px;font-size:13px}
+.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:13.5px;font-weight:500;line-height:1.35;min-height:36px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.price{font-weight:600;font-size:16px}
+.price s{color:var(--muted);font-weight:400;font-size:12px;margin-left:6px}
+.same{color:var(--green);font-size:11px;display:flex;gap:4px;align-items:center}
+.same svg{width:13px;height:13px}
+
+/* banner */
+.promo{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;overflow:hidden;background:var(--wine);color:#fff}
+.promo .tx{padding:50px}
+.promo h3{font-family:var(--serif);font-size:44px;font-weight:500;line-height:1.05;margin:8px 0 14px}
+.promo h3 em{font-style:italic}
+.promo p{opacity:.85;margin-bottom:24px}
+.promo .im{background-size:cover;background-position:center;min-height:320px}
+@media (max-width:800px){.promo{grid-template-columns:1fr}.promo .tx{padding:32px}}
+
+/* occasions */
+.occ{display:flex;flex-wrap:wrap;gap:10px}
+.occ a{background:#fff;border:1px solid var(--line);padding:10px 18px;border-radius:30px;font-size:13px;transition:.2s}
+.occ a:hover{border-color:var(--wine);color:var(--wine);background:var(--wine-l)}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:14px}
+.rev p{margin:10px 0 14px;color:#4a3d42}
+.rev b{font-size:13px}.rev small{color:var(--muted);display:block}
+@media (max-width:800px){.revs{grid-template-columns:1fr}}
+
+/* insta strip */
+.insta{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.insta img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:8px}
+@media (max-width:700px){.insta{grid-template-columns:repeat(3,1fr)}}
+
+/* footer */
+footer{background:#2a1118;color:#e9dde1;margin-top:40px}
+.news{background:var(--wine-l);color:var(--ink)}
+.news .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:34px 20px;flex-wrap:wrap}
+.news h4{font-family:var(--serif);font-size:30px;font-weight:600}
+.news form{display:flex;gap:8px;flex:1;max-width:460px}
+.news input{flex:1;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:50px 20px 30px}
+.fcols h5{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.fcols a{display:block;color:#bfaab1;padding:4px 0;font-size:13px}
+.fcols a:hover{color:#fff}
+.fcols .logo .lt b{color:#fff}
+.fcols p{color:#bfaab1;font-size:13px;margin:14px 0}
+.fbot{border-top:1px solid rgba(255,255,255,.08);padding:18px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#a08f95}
+.pay{display:flex;gap:6px}
+.pay span{background:#fff;color:#333;border-radius:4px;padding:2px 8px;font-weight:700;font-size:11px}
+@media (max-width:800px){.fcols{grid-template-columns:1fr 1fr}}
+
+/* floating */
+.wa-float{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(37,211,102,.4);z-index:40}
+.wa-float svg{width:28px;height:28px}
+.demo-flag{position:fixed;left:16px;bottom:16px;z-index:40;background:#111;color:#fff;font-size:11px;padding:6px 12px;border-radius:20px;opacity:.8}
+
+/* breadcrumb */
+.crumb{font-size:12px;color:var(--muted);padding:18px 0}
+.crumb a:hover{color:var(--wine)}
+.crumb span{margin:0 6px}
+
+/* category page */
+.cat-hd{background:#fff;border-bottom:1px solid var(--line);padding:10px 0 26px}
+.cat-hd h1{font-family:var(--serif);font-size:46px;font-weight:600}
+.cat-hd p{color:var(--muted);max-width:640px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{padding:8px 16px;border-radius:30px;background:var(--cream);border:1px solid var(--line);font-size:13px}
+.chip.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:10px;flex-wrap:wrap}
+.toolbar select{padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.empty{text-align:center;padding:60px 0;color:var(--muted)}
+
+/* product detail */
+.pd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:start;padding-bottom:40px}
+@media (max-width:900px){.pd{grid-template-columns:1fr;gap:24px}}
+.pd>*,.two>*{min-width:0}
+body{overflow-x:hidden}
+.gal{position:sticky;top:92px}
+.gal .main{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#eee;cursor:zoom-in}
+.gal .main img{width:100%;height:100%;object-fit:cover;transition:transform .2s}
+.gal .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(255,255,255,.92);font-size:12px;padding:6px 12px;border-radius:20px;display:flex;gap:6px;align-items:center}
+.gal .thumbs{display:flex;gap:10px;margin-top:12px}
+.gal .thumbs img{width:76px;height:76px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent;opacity:.75}
+.gal .thumbs img.on{border-color:var(--wine);opacity:1}
+.gal .note{font-size:12px;color:var(--muted);margin-top:10px}
+@media (max-width:900px){.gal{position:static}}
+.pinfo .code{font-size:12px;color:var(--muted)}
+.pinfo h1{font-family:var(--serif);font-size:38px;font-weight:600;line-height:1.1;margin:6px 0 10px}
+.pinfo .pp{font-size:28px;font-weight:600}
+.pinfo .pp small{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
+.pinfo .desc{color:#4a3d42;margin:12px 0 16px}
+.feats{display:flex;flex-wrap:wrap;gap:8px 20px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12.5px}
+.feats span{display:flex;gap:6px;align-items:center}
+.feats svg{width:16px;height:16px;color:var(--wine)}
+.alert{background:var(--wine-l);border:1px solid #f0cdd8;border-radius:12px;padding:14px 16px;margin:16px 0;display:flex;gap:10px}
+.alert b{color:var(--wine)}
+.alert small{display:block;color:#6d5960}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.step h4{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;margin-bottom:14px}
+.step h4 .n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center}
+.step h4 .opt{font-size:11px;background:var(--wine-l);color:var(--wine);padding:2px 8px;border-radius:10px;font-weight:500}
+label.l{font-size:12px;font-weight:500;color:#5a4d52;display:block;margin:12px 0 6px}
+label.l i{color:var(--rose);font-style:normal}
+.inp{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none;transition:.2s}
+.inp:focus{border-color:var(--wine);box-shadow:0 0 0 3px rgba(125,31,60,.1)}
+.inp.err{border-color:#d33}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pill{border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;background:#fff;font-size:12px;line-height:1.3;transition:.15s}
+.pill b{display:block;font-size:13px}
+.pill small{color:var(--muted);font-size:11px}
+.pill:hover{border-color:var(--wine)}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill.on small{color:#ddd}
+.pill:disabled{opacity:.4;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:520px){.slots,.days{grid-template-columns:repeat(2,1fr)}}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.size{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;background:#fff}
+.size b{display:block;font-size:14px}
+.size small{color:var(--muted);font-size:11.5px;display:block}
+.size em{font-style:normal;font-weight:600;font-size:12px;color:var(--wine);display:block;margin-top:6px}
+.size.on{border:2px solid var(--wine);background:var(--wine-l);padding:11px}
+.addons{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.addon{flex:0 0 130px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;position:relative;scroll-snap-align:start;text-align:left}
+.addon img{width:100%;height:100px;object-fit:cover}
+.addon div{padding:8px;font-size:12px;line-height:1.3}
+.addon div small{color:var(--wine);font-weight:600}
+.addon .ck{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:12px}
+.addon.on{border:2px solid var(--wine)}
+.addon.on .ck{background:var(--wine);color:#fff;border-color:var(--wine)}
+.sub{font-size:13px;font-weight:600;margin:14px 0 10px}
+.tpls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tpls button{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:6px 12px;background:#fff}
+.tpls button:hover,.tpls button.on{border-color:var(--wine);color:var(--wine);background:var(--wine-l)}
+.emojis{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.emojis button{font-size:18px;width:34px;height:34px;border-radius:8px}
+.emojis button:hover{background:var(--wine-l)}
+.cnt{text-align:right;font-size:11px;color:var(--muted)}
+.ckrow{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13px;cursor:pointer}
+.ckrow input{margin-top:3px;accent-color:var(--wine);width:16px;height:16px}
+.ckrow small{display:block;color:var(--muted);font-size:12px}
+.preview-card{margin-top:12px;border-radius:12px;background:linear-gradient(135deg,#fff,#fdf2f5);border:1px dashed #e6bfcc;padding:18px;min-height:90px;font-size:15px;white-space:pre-wrap}
+.sumbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.sumbox .ln{display:flex;justify-content:space-between;padding:5px 0;font-size:13px;color:#5a4d52}
+.sumbox .tot{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-size:18px;font-weight:600;color:var(--ink)}
+.sumbox .btn{margin-top:10px}
+.help{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px}
+.help .ic{width:42px;height:42px;border-radius:50%;background:#e8f8ee;color:#25d366;display:grid;place-items:center}
+.help small{color:var(--muted);display:block;font-size:12px}
+.tabs{margin-top:20px;border-top:1px solid var(--line)}
+.acc{border-bottom:1px solid var(--line)}
+.acc>button{width:100%;text-align:left;padding:16px 0;font-weight:600;display:flex;justify-content:space-between}
+.acc>div{display:none;padding:0 0 16px;color:#5a4d52}
+.acc.open>div{display:block}
+.acc.open>button span{transform:rotate(45deg)}
+.acc>button span{transition:.2s;font-size:20px;line-height:1}
+
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(30,10,18,.45);z-index:80;opacity:0;pointer-events:none;transition:.25s}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:90;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer.left{left:0;right:auto;transform:translateX(-100%)}
+.drawer.left.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h3{font-family:var(--serif);font-size:26px;font-weight:600}
+.db{flex:1;overflow:auto;padding:16px 20px}
+.df{padding:16px 20px;border-top:1px solid var(--line)}
+.ci{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci img{width:72px;height:88px;object-fit:cover;border-radius:10px}
+.ci .x{flex:1;font-size:13px}
+.ci .x b{font-weight:500;display:block;line-height:1.3}
+.ci .x small{color:var(--muted);display:block;font-size:11.5px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;margin-top:6px}
+.qty button{width:28px;height:28px}
+.qty span{min-width:22px;text-align:center;font-size:13px}
+.rm{color:var(--muted);font-size:11px;text-decoration:underline;margin-left:10px}
+.mnav a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.freebar{background:var(--wine-l);border-radius:10px;padding:10px 12px;font-size:12px;margin-bottom:6px}
+.freebar .b{height:5px;background:#f2d5de;border-radius:4px;margin-top:6px;overflow:hidden}
+.freebar .b i{display:block;height:100%;background:var(--wine);border-radius:4px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modal .bx{background:#fff;border-radius:20px;max-width:440px;width:100%;padding:30px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.2);max-height:90vh;overflow:auto}
+.modal .bx h3{font-family:var(--serif);font-size:30px;font-weight:600;margin-bottom:8px}
+.modal .close{position:absolute;right:14px;top:14px}
+.search-in{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 14px}
+.search-in input{border:0;outline:0;flex:1;padding:8px 0;font-size:15px}
+.sres{margin-top:14px;max-height:50vh;overflow:auto}
+.sres a{display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px}
+.sres a:hover{background:var(--cream)}
+.sres img{width:48px;height:56px;object-fit:cover;border-radius:8px}
+
+/* cart & checkout pages */
+.page-t{font-family:var(--serif);font-size:42px;font-weight:600;margin:6px 0 20px}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start;padding-bottom:50px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+.panel h3{font-size:16px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:600px){.g2{grid-template-columns:1fr}}
+.steps-top{display:flex;gap:8px;align-items:center;margin-bottom:20px;font-size:13px;flex-wrap:wrap}
+.steps-top span{display:flex;gap:6px;align-items:center;color:var(--muted)}
+.steps-top span b{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px}
+.steps-top span.on{color:var(--ink);font-weight:600}
+.steps-top span.on b{background:var(--wine);color:#fff;border-color:var(--wine)}
+.steps-top i{flex:0 0 30px;height:1px;background:var(--line)}
+.paym{display:grid;gap:10px}
+.paym label{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}
+.paym label:has(input:checked){border:2px solid var(--wine);background:var(--wine-l);padding:13px}
+.paym input{accent-color:var(--wine)}
+.paym small{display:block;color:var(--muted);font-size:12px}
+.ccard{margin-top:14px;border-radius:16px;padding:20px;color:#fff;background:linear-gradient(135deg,#7d1f3c,#2a1118);aspect-ratio:1.7;max-width:340px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px}
+.ccard .num{font-size:19px;letter-spacing:.12em;font-family:monospace}
+.ccard .chipi{width:38px;height:28px;border-radius:6px;background:linear-gradient(135deg,#e8c76a,#b38c2c)}
+.demo-note{background:#fff8e1;border:1px solid #f1dfa0;color:#6d5a17;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:12px}
+.ok{text-align:center;padding:60px 20px 80px;max-width:620px;margin:0 auto}
+.ok .ic{width:84px;height:84px;border-radius:50%;background:#e7f5ec;color:var(--green);display:grid;place-items:center;margin:0 auto 18px}
+.ok .ic svg{width:42px;height:42px}
+.ok h1{font-family:var(--serif);font-size:44px;font-weight:600}
+.ok .ono{display:inline-block;background:#fff;border:1px dashed var(--wine);color:var(--wine);padding:8px 18px;border-radius:10px;font-weight:600;margin:16px 0;letter-spacing:.08em}
+.track{display:flex;justify-content:space-between;margin:30px 0;position:relative}
+.track::before{content:"";position:absolute;left:8%;right:8%;top:14px;height:2px;background:var(--line)}
+.track div{position:relative;flex:1;font-size:12px;color:var(--muted)}
+.track div b{width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;margin:0 auto 6px;font-size:12px}
+.track div.on{color:var(--ink);font-weight:500}
+.track div.on b{background:var(--wine);color:#fff;border-color:var(--wine)}
+.toast{position:fixed;left:50%;top:90px;transform:translate(-50%,-20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-size:13px;z-index:120;opacity:0;transition:.3s;pointer-events:none;display:flex;gap:8px;align-items:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fade{animation:fd .35s ease}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">Şehir içi aynı gün teslimat <span>•</span> 1.500 TL üzeri ücretsiz kargo <span>•</span> Fotoğraf onaylı gönderim</div>
+
+<header class="site">
+  <div class="wrap hdr">
+    <button class="iconbtn menu-btn" onclick="openDrawer('menu')" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a href="#/" class="logo" aria-label="Marliweb ana sayfa">
+      <svg viewBox="0 0 48 48"><g transform="translate(24 24)"><g fill="#c2456b"><ellipse rx="7" ry="12" transform="rotate(0) translate(0 -9)"/><ellipse rx="7" ry="12" transform="rotate(72) translate(0 -9)"/><ellipse rx="7" ry="12" transform="rotate(144) translate(0 -9)"/><ellipse rx="7" ry="12" transform="rotate(216) translate(0 -9)"/><ellipse rx="7" ry="12" transform="rotate(288) translate(0 -9)"/></g><circle r="7" fill="#7d1f3c"/><circle r="3" fill="#e8c76a"/></g></svg>
+      <span class="lt"><b>Marli<i>web</i></b><small>çiçekçilik</small></span>
+    </a>
+    <nav class="main" id="nav"></nav>
+    <div class="hdr-r">
+      <button class="iconbtn" onclick="openSearch()" aria-label="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a class="phone" href="tel:+908500000000"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>0850 000 00 00</span></a>
+      <button class="iconbtn" onclick="openModal('login')" aria-label="Üyelik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+      <button class="iconbtn" onclick="openDrawer('cart')" aria-label="Sepetim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge" id="cartBadge">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="news"><div class="wrap">
+    <div><div class="kicker">Bülten</div><h4>İlk siparişe 200 TL indirim</h4></div>
+    <form onsubmit="event.preventDefault();this.reset();toast('Teşekkürler! İndirim kodunuz: MARLI200 (demo)')"><input type="email" required placeholder="E-posta adresiniz"><button class="btn btn-wine">Kodu al</button></form>
+  </div></div>
+  <div class="wrap fcols">
+    <div>
+      <a href="#/" class="logo"><svg viewBox="0 0 48 48" width="40" height="40"><g transform="translate(24 24)"><g fill="#c2456b"><ellipse rx="7" ry="12" transform="translate(0 -9)"/><ellipse rx="7" ry="12" transform="rotate(72) translate(0 -9)"/><ellipse rx="7" ry="12" transform="rotate(144) translate(0 -9)"/><ellipse rx="7" ry="12" transform="rotate(216) translate(0 -9)"/><ellipse rx="7" ry="12" transform="rotate(288) translate(0 -9)"/></g><circle r="7" fill="#7d1f3c"/><circle r="3" fill="#e8c76a"/></g></svg><span class="lt"><b>Marli<i>web</i></b><small>çiçekçilik</small></span></a>
+      <p>Atölyemizde her sabah taze çiçeklerle elde hazırlanan buketler, aranjmanlar ve hediyeler. Şehir içi aynı gün teslimat.</p>
+      <p>📍 Örnek Mah. Çiçek Sok. No:1, İstanbul<br>📞 0850 000 00 00<br>✉️ merhaba@marliweb.com</p>
+    </div>
+    <div><h5>Kategoriler</h5><div id="fcats"></div></div>
+    <div><h5>Kurumsal</h5><a href="#/">Hakkımızda</a><a href="#/">Teslimat bölgeleri</a><a href="#/">Kurumsal çiçek</a><a href="#/">İletişim</a><a href="#/">Blog</a></div>
+    <div><h5>Yardım</h5><a href="#/">Sipariş takibi</a><a href="#/">Sıkça sorulan sorular</a><a href="#/">Mesafeli satış sözleşmesi</a><a href="#/">KVKK aydınlatma metni</a><a href="#/">İade & değişim</a></div>
+  </div>
+  <div class="wrap fbot"><span>© 2026 Marliweb Çiçekçilik — Demo şablon. Tüm hakları saklıdır.</span><div class="pay"><span>VISA</span><span>Mastercard</span><span>TROY</span><span>3D Secure</span></div></div>
+</footer>
+
+<a class="wa-float" href="#" onclick="event.preventDefault();toast('Demo: burada WhatsApp sohbeti açılır')" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.3Z"/></svg></a>
+<div class="demo-flag">Demo şablon · Marliweb</div>
+
+<!-- overlays -->
+<div class="ov" id="ov" onclick="closeAll()"></div>
+<aside class="drawer" id="cartDrawer">
+  <div class="dh"><h3>Sepetim</h3><button class="iconbtn" onclick="closeAll()">✕</button></div>
+  <div class="db" id="cartBody"></div>
+  <div class="df" id="cartFoot"></div>
+</aside>
+<aside class="drawer left" id="menuDrawer">
+  <div class="dh"><h3>Menü</h3><button class="iconbtn" onclick="closeAll()">✕</button></div>
+  <div class="db mnav" id="mnav"></div>
+</aside>
+<div class="modal" id="searchModal"><div class="bx" style="max-width:560px">
+  <button class="iconbtn close" onclick="closeAll()">✕</button>
+  <h3>Ne arıyorsunuz?</h3>
+  <div class="search-in"><input id="sq" placeholder="Gül, orkide, kutuda çiçek..." oninput="doSearch()"><button class="btn btn-wine" style="padding:10px 16px" onclick="doSearch()">Ara</button></div>
+  <div class="sres" id="sres"></div>
+</div></div>
+<div class="modal" id="loginModal"><div class="bx">
+  <button class="iconbtn close" onclick="closeAll()">✕</button>
+  <h3>Üyelik</h3><p style="color:var(--muted);margin-bottom:10px">Giriş yapın veya hızlıca üye olun.</p>
+  <form onsubmit="event.preventDefault();closeAll();toast('Demo: giriş başarılı 🌸')">
+    <label class="l">E-posta</label><input class="inp" type="email" required placeholder="ornek@mail.com">
+    <label class="l">Şifre</label><input class="inp" type="password" required placeholder="••••••">
+    <button class="btn btn-wine btn-block" style="margin-top:16px">Giriş yap</button>
+    <button type="button" class="btn btn-line btn-block" style="margin-top:8px" onclick="closeAll();toast('Demo: üyelik oluşturuldu')">Üye ol</button>
+  </form>
+</div></div>
+<div class="modal" id="promoModal"><div class="bx" style="text-align:center">
+  <button class="iconbtn close" onclick="closeAll()">✕</button>
+  <div style="font-size:40px">🎁</div>
+  <h3>200 TL indirim kazanın</h3>
+  <p style="color:var(--muted)">Aramıza katılın; 2.000 TL ve üzeri ilk alışverişinize özel indirim kodunuzu hemen alın. 🌸</p>
+  <form onsubmit="event.preventDefault();closeAll();toast('Kodunuz: MARLI200 (demo)')" style="margin-top:14px;text-align:left">
+    <input class="inp" type="email" required placeholder="E-posta adresiniz">
+    <label class="ckrow"><input type="checkbox" required> <span>Kullanım koşullarını ve KVKK metnini okudum, kabul ediyorum.</span></label>
+    <button class="btn btn-wine btn-block" style="margin-top:14px">200 TL indirim al</button>
+  </form>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ DATA ============ */
+const U = (id,w=700)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
+const IMG = {
+  roseRed:'photo-1519378058457-4c29a0a2efac', roseBox:'photo-1526047932273-341f2a7631f9', roses2:'photo-1494972308805-463bc619d34e',
+  pinkBq:'photo-1523693916903-027d144a2b7d', mixBq:'photo-1487530811176-3780de880c2d', tulips:'photo-1561181286-d3fee7d55364',
+  florist:'photo-1567696153798-9111f9cd3d0d', bq3:'photo-1563241527-3004b7be0ffd', bq4:'photo-1572454591674-2739f30d8c40',
+  orchid:'photo-1610397648930-477b8c7f0943', whiteTulip:'photo-1589994160839-163cd867cfe8', plant:'photo-1485955900006-10f4d324d411',
+  plant2:'photo-1463936575829-25148e1db1b8', succ:'photo-1459411552884-841db9b3cc2a', choc:'photo-1548907040-4baa42d10919',
+  rainbow:'photo-1508610048659-a06b669e3321', peony:'photo-1527061011665-3652c757a4d4', sunflower:'photo-1597848212624-a19eb35e2651',
+  lily:'photo-1502977249166-824b3a8a4d6d', hydr:'photo-1471696035578-3d8c78d99684', balloon:'photo-1530103862676-de8c9debad1d',
+  teddy:'photo-1559454403-b8fb88521f11', macaron:'photo-1558326567-98ae2405596b', cake:'photo-1578985545062-69928b1d9587',
+  xmas:'photo-1457089328109-e5d9bd499191', roseVase:'photo-1591886960571-74d43a9d4166', pinkRoses:'photo-1582794543139-8ac9cb0f7b11',
+  pinkVase:'photo-1599733594230-6b823276abcc', orange:'photo-1533616688419-b7a585564566', dahlia:'photo-1444021465936-c6ca81d39b84',
+  daisy:'photo-1560717789-0ac7c58ac90a', single:'photo-1496062031456-07b8f162a322'
+};
+const FALL = (seed)=>`https://loremflickr.com/700/875/bouquet,flowers?lock=${seed}`;
+
+const CATS = [
+  {id:'guller',name:'Güller',desc:'Kırmızı, pembe ve beyaz güller',img:'pinkRoses'},
+  {id:'buketler',name:'Buketler',desc:'Elde hazırlanan mevsim buketleri',img:'florist'},
+  {id:'orkideler',name:'Orkideler',desc:'Çift dallı, ithal orkideler',img:'orchid'},
+  {id:'kutuda',name:'Kutuda Çiçekler',desc:'Kadife ve silindir kutularda',img:'roseBox'},
+  {id:'aranjman',name:'Aranjmanlar',desc:'Vazoda ve sepette tasarımlar',img:'bq4'},
+  {id:'cikolata',name:'Çiçek & Çikolata',desc:'Çiçek ve çikolata setleri',img:'choc'},
+  {id:'vip',name:'VIP Tasarımlar',desc:'Gösterişli özel tasarımlar',img:'lily'},
+  {id:'saksi',name:'Saksı Bitkileri',desc:'Salon ve ofis bitkileri',img:'plant'}
+];
+const P = [
+  {id:7001,n:'Kadife Kutuda 21 Kırmızı Gül',c:'kutuda',p:2450,o:2750,i:['roseBox','roseRed'],t:'Çok satan'},
+  {id:7002,n:'Pembe Güller & Okaliptus Romantik Buket',c:'buketler',p:1790,i:['pinkBq','peony'],t:'Yeni'},
+  {id:7003,n:'Çift Dallı Pembe Phalaenopsis Orkide',c:'orkideler',p:1990,i:['orchid','whiteTulip']},
+  {id:7004,n:'Mevsim Çiçeklerinden Rengarenk Buket',c:'buketler',p:1490,i:['mixBq','bq3']},
+  {id:7005,n:'Cam Vazoda Pastel Lale Aranjmanı',c:'aranjman',p:1650,i:['tulips','pinkVase']},
+  {id:7006,n:'51 Kırmızı Gül Mega Buket',c:'guller',p:4150,i:['roses2','roseRed'],t:'VIP',g:1},
+  {id:7007,n:'Gökkuşağı Güller Özel Tasarım Buketi',c:'guller',p:1890,i:['rainbow','single']},
+  {id:7008,n:'Çiçek & Belçika Çikolatası Hediye Seti',c:'cikolata',p:2290,i:['choc','roseBox'],t:'Hediye'},
+  {id:7009,n:'Ayçiçeği Neşe Buketi',c:'buketler',p:1390,i:['sunflower','daisy']},
+  {id:7010,n:'Beyaz Lilyum & Gül Görkemli Tasarım',c:'vip',p:6750,i:['lily','roseVase'],t:'VIP',g:1},
+  {id:7011,n:'Seramik Saksıda Aloe Vera',c:'saksi',p:1290,i:['plant','plant2']},
+  {id:7012,n:'Saksıda Mini Kaktüs',c:'saksi',p:490,i:['succ','plant2'],t:'Yeni'},
+  {id:7013,n:'Pembe Şakayık Hissi Buket',c:'buketler',p:2050,i:['peony','pinkRoses']},
+  {id:7014,n:'Mavi Ortanca & Pastel Güller Aranjmanı',c:'aranjman',p:2150,i:['hydr','bq4']},
+  {id:7015,n:'Yılbaşı Kokina & Kırmızı Gül Buketi',c:'vip',p:2350,i:['xmas','roseRed'],t:'Aralık'},
+  {id:7016,n:'Pembe Orkide & Çikolata Kutusu',c:'cikolata',p:2690,i:['orchid','choc']},
+  {id:7017,n:'Kraft Sargıda Florist Seçimi Buket',c:'buketler',p:1690,i:['florist','orange']},
+  {id:7018,n:'Cam Vazoda Pembe Güller Aranjmanı',c:'aranjman',p:1950,i:['roseVase','pinkRoses']}
+];
+const ADDONS = [
+  {id:'a1',n:'Tekli Kalp Balon',p:190,i:'balloon'},{id:'a2',n:'Renkli Balon Demeti',p:590,i:'balloon'},
+  {id:'a3',n:'Papyonlu Peluş Ayıcık',p:490,i:'teddy'},{id:'a4',n:'Mini Peluş Ayıcık',p:290,i:'teddy'},
+  {id:'a5',n:'Belçika Çikolatası',p:390,i:'choc'},{id:'a6',n:'Makaron Kutusu (12li)',p:450,i:'macaron'},
+  {id:'a7',n:'Mini Pasta',p:650,i:'cake'}
+];
+const REGIONS = [
+  {n:'Kadıköy',f:0},{n:'Üsküdar',f:0},{n:'Ataşehir',f:90},{n:'Maltepe',f:90},{n:'Beşiktaş',f:120},
+  {n:'Şişli',f:120},{n:'Bakırköy',f:150},{n:'Sarıyer',f:150},{n:'Beylikdüzü',f:220}
+];
+const SIZES=[{id:'s',n:'Standart',d:'Görseldeki ölçü',p:0},{id:'d',n:'Deluxe',d:'%30 daha dolgun',p:250},{id:'v',n:'VIP',d:'%60 daha gösterişli',p:500}];
+const SLOTS=['09:00 – 12:00','12:00 – 15:00','15:00 – 18:00','18:00 – 21:00'];
+const TPL={
+ 'Sevgiliye':'Seninle geçen her gün, en güzel çiçekten daha güzel. Seni seviyorum ❤️',
+ 'Doğum günü':'Nice mutlu, sağlıklı ve çiçek gibi yıllara! İyi ki doğdun 🎂',
+ 'İsteme & söz':'Bir ömür boyu yan yana… Mutluluğunuz daim olsun 💍',
+ 'Yeni iş':'Yeni görevinde başarılar dilerim, hayırlı olsun! ✨',
+ 'Anneye':'Dünyanın en güzel annesine, sonsuz sevgiyle 🌷',
+ 'Geçmiş olsun':'Çok geçmiş olsun, en kısa zamanda sağlığına kavuşmanı dilerim 💐',
+ 'Özür':'Kalbini kırdıysam özür dilerim. Bu çiçekler kadar içten 🌹'
+};
+const fmt=n=>n.toLocaleString('tr-TR')+' TL';
+const $=s=>document.querySelector(s);
+const prod=id=>P.find(x=>x.id==id);
+const im=(key,w,seed)=>`<img src="${U(IMG[key],w)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALL(seed||1)}'">`;
+
+/* ============ STATE ============ */
+const mkStore=n=>{const m={};try{const s=window[n];s.setItem('__t','1');s.removeItem('__t');return s}catch(e){return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}};
+const ST=mkStore('localStorage'),SS=mkStore('sessionStorage');
+let cart=JSON.parse(ST.getItem('mw_cart')||'[]');
+let favs=JSON.parse(ST.getItem('mw_favs')||'[]');
+let lastOrder=JSON.parse(ST.getItem('mw_last')||'null');
+const save=()=>{ST.setItem('mw_cart',JSON.stringify(cart));ST.setItem('mw_favs',JSON.stringify(favs));renderBadge()};
+
+/* ============ ICONS ============ */
+const IC={
+ truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
+ cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+ leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 13 11"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.5-9 9-9 9Z"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5 9-10"/></svg>',
+ zoom:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>'
+};
+
+/* ============ COMPONENTS ============ */
+function card(p){
+  const f=favs.includes(p.id);
+  return `<article class="card fade" onclick="go('#/urun/${p.id}')">
+   <div class="ph">${im(p.i[0],600,p.id)}
+    ${p.t?`<span class="tag ${p.g?'g':''}">${p.t}</span>`:''}
+    <button class="fav ${f?'on':''}" onclick="event.stopPropagation();toggleFav(${p.id},this)" aria-label="Favori">${IC.heart}</button>
+    <div class="qa"><button class="btn btn-wine" onclick="event.stopPropagation();quickAdd(${p.id})">Hızlı sepete ekle</button></div>
+   </div>
+   <div class="bd"><h3>${p.n}</h3>
+    <div class="row"><span class="price">${fmt(p.p)}${p.o?`<s>${fmt(p.o)}</s>`:''}</span><span class="same">${IC.truck}Aynı gün</span></div>
+   </div></article>`;
+}
+function trustBar(){
+  return `<div class="trust"><div class="wrap">
+  <div class="t">${IC.truck}<div><b>Aynı gün teslimat</b><small>Şehir içi tüm bölgeler</small></div></div>
+  <div class="t">${IC.cam}<div><b>Fotoğraf onayı</b><small>Yola çıkmadan WhatsApp'tan</small></div></div>
+  <div class="t">${IC.leaf}<div><b>Günlük taze çiçek</b><small>Atölyemizde elde hazırlanır</small></div></div>
+  <div class="t">${IC.lock}<div><b>Güvenli ödeme</b><small>256-bit SSL · 3D Secure</small></div></div>
+  </div></div>`;
+}
+
+/* ============ PAGES ============ */
+function pageHome(){
+  const best=P.filter(p=>[7001,7014,7002,7003,7006,7008,7013,7015].includes(p.id));
+  const snow=Array.from({length:40},()=>`<i style="left:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*10}s;transform:scale(${.4+Math.random()})"></i>`).join('');
+  return `
+  <section class="hero"><div class="bg" style="background-image:url('${U(IMG.xmas,1800)}')"></div><div class="snow">${snow}</div>
+   <div class="wrap"><div class="in fade">
+    <div class="eyebrow">Marliweb · Yılbaşı</div>
+    <h1>Aralık <em>Seçkisi</em></h1>
+    <p>Kokina buketleri, kadife kutularda kırmızı güller ve yeni yıla yakışan tasarımlar. Şehir içine aynı gün teslim.</p>
+    <div class="cta"><a class="btn btn-ghost" href="#/kategori/vip">Seçkiyi keşfet →</a><a class="btn btn-wa" href="#" onclick="event.preventDefault();toast('Demo: WhatsApp sohbeti açılır')">WhatsApp</a></div>
+   </div></div></section>
+  ${trustBar()}
+  <section class="blk"><div class="wrap">
+   <div class="sh"><div><div class="kicker">Koleksiyonlar</div><h2>Ne göndermek istersiniz?</h2></div><a class="more" href="#/kategori/tum">Tüm ürünler →</a></div>
+   <div class="cols">${CATS.map((c,k)=>`<div class="col fade" onclick="go('#/kategori/${c.id}')">${im(c.img,600,k+30)}<div class="cap"><b>${c.name}</b><small>${c.desc}</small></div></div>`).join('')}</div>
+  </div></section>
+  <section class="blk" style="padding-top:0"><div class="wrap">
+   <div class="sh"><div><div class="kicker">En çok tercih edilenler</div><h2>Çok satanlar</h2></div><a class="more" href="#/kategori/tum">Tümünü gör →</a></div>
+   <div class="grid">${best.map(card).join('')}</div>
+  </div></section>
+  <section class="blk" style="padding-top:0"><div class="wrap">
+   <div class="promo"><div class="tx"><div class="kicker" style="color:#f6c4d3">Sevdiklerinize sürpriz</div>
+    <h3>Çiçeğiniz yola çıkmadan <em>fotoğrafını</em> görün</h3>
+    <p>Her sipariş, kurye yola çıkmadan önce WhatsApp'tan onayınıza sunulur. Beğenmezseniz ücretsiz yeniden hazırlıyoruz.</p>
+    <a class="btn btn-ghost" href="#/kategori/buketler">Buketleri incele →</a></div>
+    <div class="im" style="background-image:url('${U(IMG.florist,1000)}')"></div></div>
+  </div></section>
+  <section class="blk" style="padding-top:0"><div class="wrap">
+   <div class="sh"><div><div class="kicker">Kime, ne için?</div><h2>Özel günler</h2></div></div>
+   <div class="occ">${['Sevgilime','Doğum günü','İsteme & söz','Anneme','Yeni iş ve tebrik','Geçmiş olsun','Açılış','Düğün & nikâh','Yeni bebek','Özür dilerim'].map(o=>`<a href="#/kategori/tum">${o}</a>`).join('')}</div>
+  </div></section>
+  <section class="blk" style="padding-top:0"><div class="wrap">
+   <div class="sh"><div><div class="kicker">Yeni gelenler</div><h2>Bu haftanın tasarımları</h2></div><a class="more" href="#/kategori/tum">Tümünü gör →</a></div>
+   <div class="grid">${P.slice(8,16).map(card).join('')}</div>
+  </div></section>
+  <section class="blk" style="padding-top:0"><div class="wrap">
+   <div class="sh"><div><div class="kicker">Müşteri yorumları</div><h2>4,9 / 5 · 2.300+ değerlendirme</h2></div></div>
+   <div class="revs">
+    <div class="rev"><div class="stars">★★★★★</div><p>“Fotoğrafını önceden gönderdiler, çiçek tam görseldeki gibiydi. Annem çok mutlu oldu.”</p><b>Elif K.</b><small>Pembe Güller Buketi</small></div>
+    <div class="rev"><div class="stars">★★★★★</div><p>“Öğleden sonra sipariş verdim, akşam teslim edildi. Kart notu da çok şık hazırlanmıştı.”</p><b>Murat A.</b><small>Kadife Kutuda 21 Gül</small></div>
+    <div class="rev"><div class="stars">★★★★★</div><p>“Ofis açılışımız için orkide aldık, hâlâ ilk günkü gibi duruyor. Teşekkürler!”</p><b>Selin T.</b><small>Çift Dallı Orkide</small></div>
+   </div>
+  </div></section>
+  <section class="blk" style="padding-top:0"><div class="wrap">
+   <div class="sh"><div><div class="kicker">@marliweb</div><h2>Atölyeden kareler</h2></div></div>
+   <div class="insta">${['dahlia','peony','bq3','rainbow','sunflower','whiteTulip'].map((k,j)=>im(k,400,j+50)).join('')}</div>
+  </div></section>`;
+}
+
+function pageCat(cid){
+  const c=CATS.find(x=>x.id===cid);
+  const title=c?c.name:'Tüm Ürünler';
+  return `<div class="cat-hd"><div class="wrap">
+   <div class="crumb"><a href="#/">Ana Sayfa</a><span>/</span>${title}</div>
+   <h1>${title}</h1><p>${c?c.desc+'. Atölyemizde her sabah taze çiçeklerle hazırlanır, şehir içine aynı gün teslim edilir.':'Tüm buket, aranjman, orkide ve hediye seçeneklerimiz.'}</p>
+   <div class="chips"><a class="chip ${!c?'on':''}" href="#/kategori/tum">Tümü</a>${CATS.map(x=>`<a class="chip ${c&&x.id===c.id?'on':''}" href="#/kategori/${x.id}">${x.name}</a>`).join('')}</div>
+  </div></div>
+  <div class="wrap">
+   <div class="toolbar"><span id="cnt" style="color:var(--muted)"></span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+     <select id="pr" onchange="drawCat('${cid}')"><option value="">Tüm fiyatlar</option><option value="0-1500">1.500 TL altı</option><option value="1500-2500">1.500 – 2.500 TL</option><option value="2500-99999">2.500 TL üzeri</option></select>
+     <select id="so" onchange="drawCat('${cid}')"><option value="pop">Önerilen</option><option value="asc">Fiyat: Artan</option><option value="desc">Fiyat: Azalan</option><option value="new">En yeniler</option></select>
+    </div></div>
+   <div class="grid" id="cgrid"></div>
+  </div><div style="height:50px"></div>`;
+}
+function drawCat(cid){
+  let list=P.filter(p=>cid==='tum'||p.c===cid);
+  const pr=$('#pr').value; if(pr){const[a,b]=pr.split('-').map(Number);list=list.filter(p=>p.p>=a&&p.p<b)}
+  const so=$('#so').value;
+  if(so==='asc')list.sort((a,b)=>a.p-b.p); if(so==='desc')list.sort((a,b)=>b.p-a.p); if(so==='new')list.sort((a,b)=>b.id-a.id);
+  $('#cnt').textContent=list.length+' ürün';
+  $('#cgrid').innerHTML=list.length?list.map(card).join(''):'<div class="empty" style="grid-column:1/-1">Bu filtrede ürün bulunamadı.</div>';
+}
+
+let cfg={};
+function pageProduct(id){
+  const p=prod(id); if(!p) return pageCat('tum');
+  const c=CATS.find(x=>x.id===p.c);
+  cfg={pid:p.id,region:'',day:1,slot:'',size:'s',addons:[],msg:'',font:'Düz',sign:'',anon:false,photo:true};
+  const today=new Date(); const dn=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt']; const mn=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+  const days=Array.from({length:7},(_,k)=>{const d=new Date(today);d.setDate(d.getDate()+k);return{k,lbl:k===0?'Bugün':k===1?'Yarın':dn[d.getDay()],sub:`${d.getDate()} ${mn[d.getMonth()]}`,iso:d.toLocaleDateString('tr-TR')}});
+  cfg.days=days;
+  const hr=today.getHours(); const todayOk=hr<17;
+  if(todayOk)cfg.day=0;
+  const sim=P.filter(x=>x.c===p.c&&x.id!==p.id).concat(P.filter(x=>x.c!==p.c)).slice(0,4);
+  return `<div class="wrap">
+  <div class="crumb"><a href="#/">Ana Sayfa</a><span>/</span><a href="#/kategori/${c.id}">${c.name}</a><span>/</span>${p.n}</div>
+  <div class="pd">
+   <div class="gal">
+    <div class="main" id="gmain" onmousemove="zoomM(event)" onmouseleave="zoomL()">${im(p.i[0],1100,p.id)}<span class="hint">${IC.zoom} Yakınlaştırmak için üzerine gelin</span></div>
+    <div class="thumbs">${p.i.map((k,j)=>`<img class="${j?'':'on'}" src="${U(IMG[k],200)}" onerror="this.onerror=null;this.src='${FALL(p.id+j)}'" onclick="setImg(this,'${k}',${p.id+j})">`).join('')}</div>
+    <p class="note">Görsel temsilidir. Çiçeğinizin gerçek fotoğrafı, yola çıkmadan önce WhatsApp'tan onayınıza gönderilir.</p>
+   </div>
+   <div class="pinfo">
+    <div class="code">Ürün kodu: ${p.id}</div>
+    <h1>${p.n}</h1>
+    <div class="pp">${fmt(p.p)}<small>KDV dahil</small>${p.o?` <s style="font-size:15px;color:var(--muted);font-weight:400">${fmt(p.o)}</s>`:''}</div>
+    <p class="desc">Özenle seçilmiş taze çiçeklerle, uzman floristlerimiz tarafından elde hazırlanır. Özel sargı kağıdı, kurdele ve ücretsiz mesaj kartı ile teslim edilir.</p>
+    <div class="feats"><span>${IC.truck}Aynı gün teslimat</span><span>${IC.cam}Fotoğraf onayı ücretsiz</span><span>${IC.lock}3D Secure ödeme</span></div>
+    <div class="alert">${IC.clock}<div><b>${todayOk?`Bugün ${17}:00'ye kadar sipariş verin, bugün teslim edelim`:'Yarın 12:00\'ye kadar teslim'}</b><small>${todayOk?'Kalan süre içinde verilen siparişler aynı gün yola çıkar.':'Bugünkü teslimatlar tamamlandı; yarın ve sonrası için sipariş verebilirsiniz.'}</small></div></div>
+
+    <div class="step"><h4><span class="n">1</span>Teslimat bölgesi ve zamanı</h4>
+     <label class="l">Gönderim bölgesi <i>*</i></label>
+     <select class="inp" id="region" onchange="cfg.region=this.value;this.classList.remove('err');calc()"><option value="">Bölge seçin</option>${REGIONS.map(r=>`<option value="${r.n}">${r.n} ${r.f?'(+'+r.f+' TL)':'(Ücretsiz)'}</option>`).join('')}</select>
+     <label class="l">Teslimat günü</label>
+     <div class="days">${days.map(d=>`<button class="pill ${d.k===cfg.day?'on':''}" ${d.k===0&&!todayOk?'disabled':''} onclick="pick(this,'day',${d.k})"><b>${d.lbl}</b><small>${d.k===0&&!todayOk?'Saat kalmadı':d.sub}</small></button>`).join('')}</div>
+     <label class="l">Saat aralığı <i>*</i></label>
+     <div class="slots" id="slots">${SLOTS.map(s=>`<button class="pill" onclick="pick(this,'slot','${s}')">${s}</button>`).join('')}</div>
+    </div>
+
+    <div class="step"><h4><span class="n">2</span>Boyut</h4>
+     <div class="sizes">${SIZES.map(s=>`<button class="size ${s.id==='s'?'on':''}" onclick="pickSize(this,'${s.id}')"><b>${s.n}</b><small>${s.d}</small><em>${s.p?'+'+fmt(s.p):'Fiyata dahil'}</em></button>`).join('')}</div>
+    </div>
+
+    <div class="step"><h4><span class="n">3</span>Sürprizinizi tamamlayın <span class="opt">isteğe bağlı</span></h4>
+     <div class="addons">${ADDONS.map((a,j)=>`<button class="addon" onclick="toggleAddon(this,'${a.id}')">${im(a.i,300,j+80)}<span class="ck">✓</span><div>${a.n}<br><small>+ ${fmt(a.p)}</small></div></button>`).join('')}</div>
+     <p class="note" style="font-size:11px;color:var(--muted);margin-top:6px">Hediye görselleri temsilidir.</p>
+    </div>
+
+    <div class="step"><h4><span class="n">4</span>Kart mesajı</h4>
+     <div class="tpls">${Object.keys(TPL).map(k=>`<button onclick="useTpl(this,'${k}')">${k}</button>`).join('')}</div>
+     <div class="sub" style="margin-top:4px">Yazı şekli</div>
+     <div class="tpls" id="fonts">${['Düz','İtalik','El yazısı','Zarif'].map((f,j)=>`<button class="${j?'':'on'}" onclick="setFont(this,'${f}')">${f}</button>`).join('')}</div>
+     <label class="l">Mesajınız</label>
+     <textarea class="inp" id="msg" rows="3" maxlength="250" placeholder="Kartta yazmasını istediğiniz mesaj..." oninput="cfg.msg=this.value;upMsg()"></textarea>
+     <div class="emojis">${['❤️','🌹','💐','🌷','😊','😍','🥰','😘','🎂','🎉','💍','✨'].map(e=>`<button onclick="addEmo('${e}')">${e}</button>`).join('')}</div>
+     <div class="cnt" id="mcnt">0 / 250</div>
+     <label class="l">Kartta görünecek isim</label>
+     <input class="inp" id="sign" placeholder="Örn: Seni seven Ahmet" oninput="cfg.sign=this.value;upMsg()">
+     <label class="ckrow"><input type="checkbox" onchange="cfg.anon=this.checked;$('#sign').disabled=this.checked;upMsg()"><span>İsmim kartta görünmesin (isimsiz gönderim)</span></label>
+     <div class="preview-card" id="pcard"><span style="color:var(--muted)">Kart önizlemesi burada görünür…</span></div>
+     <label class="ckrow"><input type="checkbox" checked onchange="cfg.photo=this.checked"><span>Yola çıkmadan önce fotoğrafını WhatsApp'tan onayıma gönderin<small>Ücretsiz. Onayınız olmadan kurye yola çıkmaz.</small></span></label>
+    </div>
+
+    <div class="sumbox">
+     <div class="ln"><span>Ürün</span><span>${fmt(p.p)}</span></div>
+     <div class="ln"><span>Boyut farkı</span><span id="sSize">+0 TL</span></div>
+     <div class="ln"><span>Hediyeler</span><span id="sAdd">+0 TL</span></div>
+     <div class="ln"><span>Teslimat</span><span id="sDel">Bölge seçin</span></div>
+     <div class="ln tot"><span>Toplam</span><span id="sTot">${fmt(p.p)}</span></div>
+     <button class="btn btn-wine btn-block" onclick="addToCart()">Sepete ekle</button>
+     <button class="btn btn-line btn-block" onclick="addToCart(true)">Hemen satın al</button>
+     <button class="btn btn-wa btn-block" onclick="toast('Demo: sipariş detayıyla WhatsApp açılır')">WhatsApp ile sipariş ver</button>
+    </div>
+    <div class="help"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></div><div><b>Sorunuz mu var?</b><small>Sipariş öncesi her konuda yardımcı oluyoruz · 0850 000 00 00</small></div></div>
+
+    <div class="tabs">
+     ${[['Ürün Bilgisi','Ürün, görseldeki tasarıma sadık kalınarak mevsimin en taze çiçekleriyle hazırlanır. Yaklaşık ölçü: 45–55 cm. Mesaj kartı ve özel sargı dahildir.'],
+       ['Taksit Seçenekleri','Tüm kredi kartlarına 3 taksit, anlaşmalı kartlara 6 taksite kadar seçenek. (Demo bilgi)'],
+       ['Bakım','Saplarını çapraz kesip temiz suya koyun, suyu 2 günde bir değiştirin. Doğrudan güneş ve ısı kaynaklarından uzak tutun.'],
+       ['Teslimat','Şehir içi seçili bölgelere aynı gün, saat aralığına göre teslim edilir. Teslim edildiğinde SMS ile bilgilendirilirsiniz.'],
+       ['Mevsimsel farklılıklar','Mevsime bağlı olarak aynı değer ve renk tonunda muadil çiçekler kullanılabilir; değişiklik öncesi bilgi verilir.'],
+       ['Sıkça sorulan sorular','<b>Bugün teslim edilir mi?</b> 17:00\'ye kadar verilen siparişler aynı gün teslim edilir.<br><b>İsimsiz gönderebilir miyim?</b> Evet, kart mesajı adımında seçebilirsiniz.<br><b>Fotoğrafını görebilir miyim?</b> Evet, ücretsiz fotoğraf onayı sunuyoruz.']
+      ].map((t,j)=>`<div class="acc ${j?'':'open'}"><button onclick="this.parentNode.classList.toggle('open')">${t[0]}<span>+</span></button><div>${t[1]}</div></div>`).join('')}
+    </div>
+   </div>
+  </div>
+  <div class="sh"><div><div class="kicker">Bunları da sevebilirsiniz</div><h2>Benzer ürünler</h2></div><a class="more" href="#/kategori/${c.id}">${c.name} →</a></div>
+  <div class="grid">${sim.map(card).join('')}</div>
+  <div style="height:50px"></div></div>`;
+}
+function setImg(el,k,seed){document.querySelectorAll('.thumbs img').forEach(x=>x.classList.remove('on'));el.classList.add('on');const m=$('#gmain img');m.onerror=()=>{m.onerror=null;m.src=FALL(seed)};m.src=U(IMG[k],1100)}
+function zoomM(e){const r=e.currentTarget.getBoundingClientRect();const i=e.currentTarget.querySelector('img');i.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;i.style.transform='scale(1.8)'}
+function zoomL(){const i=$('#gmain img');if(i)i.style.transform=''}
+function pick(el,key,val){el.parentNode.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));el.classList.add('on');cfg[key]=val;if(key==='slot')$('#slots').style.outline='none'}
+function pickSize(el,id){document.querySelectorAll('.size').forEach(x=>x.classList.remove('on'));el.classList.add('on');cfg.size=id;calc()}
+function toggleAddon(el,id){el.classList.toggle('on');cfg.addons=el.classList.contains('on')?[...cfg.addons,id]:cfg.addons.filter(x=>x!==id);calc()}
+function useTpl(el,k){document.querySelectorAll('.tpls:not(#fonts) button').forEach(x=>x.classList.remove('on'));el.classList.add('on');$('#msg').value=TPL[k];cfg.msg=TPL[k];upMsg()}
+function setFont(el,f){$('#fonts').querySelectorAll('button').forEach(x=>x.classList.remove('on'));el.classList.add('on');cfg.font=f;upMsg()}
+function addEmo(e){const t=$('#msg');if(t.value.length>=248)return;t.value+=e;cfg.msg=t.value;upMsg()}
+function upMsg(){
+  $('#mcnt').textContent=cfg.msg.length+' / 250';
+  const ff={'Düz':'var(--sans)','İtalik':'var(--sans);font-style:italic','El yazısı':'var(--script);font-size:22px','Zarif':'var(--serif);font-size:20px'}[cfg.font];
+  const sign=cfg.anon?'<br><br><i style="color:var(--muted)">— İsimsiz</i>':cfg.sign?`<br><br>— ${esc(cfg.sign)}`:'';
+  $('#pcard').innerHTML=cfg.msg||sign?`<div style="font-family:${ff}">${esc(cfg.msg)}${sign}</div>`:'<span style="color:var(--muted)">Kart önizlemesi burada görünür…</span>';
+}
+const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function lineTotal(c){
+  const p=prod(c.pid);const sz=SIZES.find(s=>s.id===c.size).p;const ad=c.addons.reduce((a,id)=>a+ADDONS.find(x=>x.id===id).p,0);
+  return (p.p+sz+ad)*c.qty;
+}
+function calc(){
+  const p=prod(cfg.pid);const sz=SIZES.find(s=>s.id===cfg.size).p;const ad=cfg.addons.reduce((a,id)=>a+ADDONS.find(x=>x.id===id).p,0);
+  const r=REGIONS.find(x=>x.n===cfg.region);
+  $('#sSize').textContent='+'+fmt(sz);$('#sAdd').textContent='+'+fmt(ad);
+  $('#sDel').textContent=r?(r.f?'+'+fmt(r.f):'Ücretsiz'):'Bölge seçin';
+  $('#sTot').textContent=fmt(p.p+sz+ad+(r?r.f:0));
+}
+function addToCart(buyNow){
+  if(!cfg.region){const s=$('#region');s.classList.add('err');s.scrollIntoView({behavior:'smooth',block:'center'});toast('Lütfen gönderim bölgesi seçin');return}
+  if(!cfg.slot){$('#slots').style.outline='2px solid #d33';$('#slots').style.borderRadius='10px';$('#slots').scrollIntoView({behavior:'smooth',block:'center'});toast('Lütfen saat aralığı seçin');return}
+  cart.push({key:Date.now(),pid:cfg.pid,qty:1,size:cfg.size,addons:[...cfg.addons],region:cfg.region,day:cfg.days[cfg.day].iso,dayLbl:cfg.days[cfg.day].lbl,slot:cfg.slot,msg:cfg.msg,sign:cfg.anon?'İsimsiz':cfg.sign,photo:cfg.photo});
+  save();
+  if(buyNow)go('#/odeme');else{toast('Sepete eklendi 🌸');openDrawer('cart')}
+}
+function quickAdd(id){
+  const today=new Date();
+  cart.push({key:Date.now(),pid:id,qty:1,size:'s',addons:[],region:'',day:today.toLocaleDateString('tr-TR'),dayLbl:'Bugün',slot:'',msg:'',sign:'',photo:true});
+  save();toast('Sepete eklendi 🌸');openDrawer('cart');
+}
+function toggleFav(id,el){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];el.classList.toggle('on');save();toast(favs.includes(id)?'Favorilere eklendi ♥':'Favorilerden çıkarıldı')}
+
+/* cart */
+const FREE=1500;
+function cartSub(){return cart.reduce((a,c)=>a+lineTotal(c),0)}
+function delFee(){if(!cart.length)return 0;const fees=cart.map(c=>(REGIONS.find(r=>r.n===c.region)||{f:0}).f);return Math.max(...fees)}
+function renderBadge(){$('#cartBadge').textContent=cart.reduce((a,c)=>a+c.qty,0)}
+function cartItemHTML(c){
+  const p=prod(c.pid);const sz=SIZES.find(s=>s.id===c.size);
+  const ad=c.addons.map(id=>ADDONS.find(x=>x.id===id).n).join(', ');
+  return `<div class="ci">${im(p.i[0],200,p.id)}<div class="x"><b>${p.n}</b>
+   <small>${sz.n}${ad?' · '+ad:''}</small>
+   <small>${c.region?c.region+' · ':''}${c.dayLbl} ${c.slot?'· '+c.slot:''}</small>
+   ${c.msg?`<small>💌 “${esc(c.msg.slice(0,40))}${c.msg.length>40?'…':''}”</small>`:''}
+   <div><span class="qty"><button onclick="chQty(${c.key},-1)">−</button><span>${c.qty}</span><button onclick="chQty(${c.key},1)">+</button></span><button class="rm" onclick="rmItem(${c.key})">Kaldır</button></div>
+  </div><b style="font-size:14px">${fmt(lineTotal(c))}</b></div>`;
+}
+function renderCart(){
+  const sub=cartSub();
+  if(!cart.length){$('#cartBody').innerHTML='<div class="empty"><div style="font-size:42px">🌷</div><p>Sepetiniz boş.</p><a class="btn btn-wine" style="margin-top:14px" href="#/kategori/tum" onclick="closeAll()">Alışverişe başla</a></div>';$('#cartFoot').innerHTML='';return}
+  const left=FREE-sub;
+  $('#cartBody').innerHTML=`<div class="freebar">${left>0?`Ücretsiz teslimata <b>${fmt(left)}</b> kaldı`:'🎉 Teslimat ücretsiz!'}<div class="b"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div></div>`+cart.map(cartItemHTML).join('');
+  $('#cartFoot').innerHTML=`<div class="ln" style="display:flex;justify-content:space-between;font-weight:600;font-size:16px;margin-bottom:10px"><span>Ara toplam</span><span>${fmt(sub)}</span></div>
+   <a class="btn btn-wine btn-block" href="#/odeme" onclick="closeAll()">Siparişi tamamla</a>
+   <a class="btn btn-line btn-block" style="margin-top:8px" href="#/sepet" onclick="closeAll()">Sepete git</a>`;
+}
+function chQty(k,d){const c=cart.find(x=>x.key===k);c.qty=Math.max(1,c.qty+d);save();renderCart();if(location.hash.startsWith('#/sepet')||location.hash.startsWith('#/odeme'))route()}
+function rmItem(k){cart=cart.filter(x=>x.key!==k);save();renderCart();if(location.hash.startsWith('#/sepet')||location.hash.startsWith('#/odeme'))route()}
+
+function pageCart(){
+  if(!cart.length)return `<div class="wrap"><div class="crumb"><a href="#/">Ana Sayfa</a><span>/</span>Sepetim</div><div class="empty"><div style="font-size:52px">🌷</div><h2 class="serif" style="font-size:34px">Sepetiniz boş</h2><p>Sevdiklerinizi mutlu edecek bir çiçek seçin.</p><a class="btn btn-wine" style="margin-top:16px" href="#/kategori/tum">Ürünleri keşfet</a></div></div>`;
+  return `<div class="wrap"><div class="crumb"><a href="#/">Ana Sayfa</a><span>/</span>Sepetim</div>
+  ${stepsTop(1)}<h1 class="page-t">Sepetim</h1>
+  <div class="two"><div class="panel">${cart.map(cartItemHTML).join('')}</div>${summary('<a class="btn btn-wine btn-block" href="#/odeme">Siparişi tamamla →</a>')}</div></div>`;
+}
+let coupon=JSON.parse(ST.getItem('mw_cp')||'false');
+function summary(btn){
+  const sub=cartSub();const fee=sub>=FREE?0:delFee();const disc=coupon&&sub>=2000?200:0;
+  return `<div><div class="panel"><h3>Sipariş özeti</h3>
+   <div class="sumbox" style="border:0;padding:6px 0">
+    <div class="ln"><span>Ürünler (${cart.reduce((a,c)=>a+c.qty,0)})</span><span>${fmt(sub)}</span></div>
+    <div class="ln"><span>Teslimat</span><span>${fee?fmt(fee):'Ücretsiz'}</span></div>
+    ${disc?`<div class="ln" style="color:var(--green)"><span>İndirim (MARLI200)</span><span>-${fmt(disc)}</span></div>`:''}
+    <div class="ln tot"><span>Toplam</span><span>${fmt(sub+fee-disc)}</span></div>
+   </div>
+   <div style="display:flex;gap:8px;margin:12px 0"><input class="inp" id="cp" placeholder="İndirim kodu (MARLI200)"><button class="btn btn-line" onclick="applyCp()">Uygula</button></div>
+   ${btn}
+   <div class="feats" style="border-bottom:0;margin-top:10px"><span>${IC.lock}Güvenli ödeme</span><span>${IC.cam}Fotoğraf onayı</span></div>
+  </div></div>`;
+}
+function applyCp(){const v=$('#cp').value.trim().toUpperCase();if(v==='MARLI200'){if(cartSub()<2000){toast('Bu kod 2.000 TL ve üzeri siparişlerde geçerli');return}coupon=true;ST.setItem('mw_cp','true');toast('İndirim uygulandı');route()}else toast('Geçersiz kod')}
+function stepsTop(n){return `<div class="steps-top">${['Sepet','Teslimat & Ödeme','Onay'].map((s,j)=>`<span class="${j<n?'on':''}"><b>${j+1}</b>${s}</span>${j<2?'<i></i>':''}`).join('')}</div>`}
+
+function pageCheckout(){
+  if(!cart.length)return pageCart();
+  const first=cart[0];
+  return `<div class="wrap"><div class="crumb"><a href="#/">Ana Sayfa</a><span>/</span><a href="#/sepet">Sepetim</a><span>/</span>Ödeme</div>
+  ${stepsTop(2)}<h1 class="page-t">Siparişi tamamla</h1>
+  <form class="two" id="co" onsubmit="placeOrder(event)" novalidate><div>
+   <div class="panel"><h3><span class="n" style="width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px">1</span>Gönderen bilgileri</h3>
+    <div class="g2"><div><label class="l">Ad Soyad <i>*</i></label><input class="inp" name="sname" required></div>
+    <div><label class="l">Telefon <i>*</i></label><input class="inp" name="sphone" required placeholder="05xx xxx xx xx" inputmode="tel"></div></div>
+    <label class="l">E-posta <i>*</i></label><input class="inp" name="semail" type="email" required placeholder="Sipariş bilgileri bu adrese gelir">
+   </div>
+   <div class="panel"><h3><span class="n" style="width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px">2</span>Alıcı & teslimat adresi</h3>
+    <div class="g2"><div><label class="l">Alıcı adı soyadı <i>*</i></label><input class="inp" name="rname" required></div>
+    <div><label class="l">Alıcı telefonu <i>*</i></label><input class="inp" name="rphone" required inputmode="tel"></div>
+    <div><label class="l">Bölge <i>*</i></label><select class="inp" name="region" required><option value="">Seçin</option>${REGIONS.map(r=>`<option ${r.n===first.region?'selected':''}>${r.n}</option>`).join('')}</select></div>
+    <div><label class="l">Teslimat yeri</label><select class="inp" name="place"><option>Ev</option><option>İş yeri</option><option>Hastane</option><option>Otel</option><option>Diğer</option></select></div></div>
+    <label class="l">Açık adres <i>*</i></label><textarea class="inp" name="addr" rows="3" required placeholder="Mahalle, sokak, bina no, daire, kat..."></textarea>
+    <div class="g2"><div><label class="l">Teslimat tarihi</label><input class="inp" value="${first.dayLbl} · ${first.day}" readonly></div>
+    <div><label class="l">Saat aralığı <i>*</i></label><select class="inp" name="slot" required><option value="">Seçin</option>${SLOTS.map(s=>`<option ${s===first.slot?'selected':''}>${s}</option>`).join('')}</select></div></div>
+    <label class="l">Kurye notu</label><input class="inp" name="note" placeholder="Örn: Kapıda sürpriz olsun, önceden aramayın">
+   </div>
+   <div class="panel"><h3><span class="n" style="width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px">3</span>Ödeme yöntemi</h3>
+    <div class="paym" style="margin-top:10px">
+     <label><input type="radio" name="pay" value="card" checked onchange="payMode()"><div><b>Kredi / Banka kartı</b><small>3D Secure ile güvenli ödeme · Taksit seçenekleri</small></div></label>
+     <label><input type="radio" name="pay" value="eft" onchange="payMode()"><div><b>Havale / EFT</b><small>Sipariş sonrası IBAN bilgisi gönderilir</small></div></label>
+    </div>
+    <div id="cardBox">
+     <div class="ccard"><div style="display:flex;justify-content:space-between"><span class="chipi"></span><b>MARLIWEB</b></div><div class="num" id="cNum">•••• •••• •••• ••••</div><div style="display:flex;justify-content:space-between"><span id="cName">KART SAHİBİ</span><span id="cExp">AA/YY</span></div></div>
+     <div class="g2"><div><label class="l">Kart üzerindeki isim</label><input class="inp" name="cname" oninput="$('#cName').textContent=this.value.toUpperCase()||'KART SAHİBİ'" autocomplete="off"></div>
+     <div><label class="l">Kart numarası</label><input class="inp" name="cnum" maxlength="19" inputmode="numeric" placeholder="0000 0000 0000 0000" oninput="fmtCard(this)" autocomplete="off"></div>
+     <div><label class="l">Son kullanma</label><input class="inp" name="cexp" maxlength="5" placeholder="AA/YY" oninput="fmtExp(this)" autocomplete="off"></div>
+     <div><label class="l">CVV</label><input class="inp" name="ccvv" maxlength="3" inputmode="numeric" placeholder="•••" autocomplete="off"></div></div>
+     <label class="l">Taksit</label><select class="inp"><option>Tek çekim</option><option>2 taksit</option><option>3 taksit</option><option>6 taksit (+%8)</option></select>
+    </div>
+    <div class="demo-note">⚠️ Bu bir <b>demo şablondur</b>. Girilen bilgiler hiçbir yere gönderilmez, gerçek ödeme alınmaz. Test için alanları boş bırakabilir veya örnek değer girebilirsiniz.</div>
+    <label class="ckrow"><input type="checkbox" name="terms" required><span>Ön bilgilendirme formunu ve mesafeli satış sözleşmesini okudum, onaylıyorum.</span></label>
+   </div>
+  </div>
+  ${summary('<button class="btn btn-wine btn-block" type="submit">Siparişi onayla ve öde</button>')}
+  </form></div>`;
+}
+function payMode(){$('#cardBox').classList.toggle('hidden',document.querySelector('[name=pay]:checked').value!=='card')}
+function fmtCard(el){el.value=el.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim();$('#cNum').textContent=el.value||'•••• •••• •••• ••••'}
+function fmtExp(el){let v=el.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);el.value=v;$('#cExp').textContent=v||'AA/YY'}
+function placeOrder(e){
+  e.preventDefault();const f=e.target;let bad=null;
+  f.querySelectorAll('[required]').forEach(x=>{const ok=x.type==='checkbox'?x.checked:x.value.trim()!==''&&(x.type!=='email'||/\S+@\S+\.\S+/.test(x.value));x.classList.toggle('err',!ok);if(!ok&&!bad)bad=x});
+  if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});toast(bad.type==='checkbox'?'Lütfen sözleşmeyi onaylayın':'Lütfen zorunlu alanları doldurun');return}
+  const fd=Object.fromEntries(new FormData(f));
+  const sub=cartSub();const fee=sub>=FREE?0:delFee();const disc=coupon&&sub>=2000?200:0;
+  lastOrder={no:'MW-'+Math.floor(100000+Math.random()*900000),items:cart.map(c=>({n:prod(c.pid).n,q:c.qty,t:lineTotal(c)})),total:sub+fee-disc,rname:fd.rname,region:fd.region,slot:fd.slot,day:cart[0].dayLbl+' · '+cart[0].day,pay:fd.pay,email:fd.semail};
+  ST.setItem('mw_last',JSON.stringify(lastOrder));
+  const b=f.querySelector('button[type=submit]');b.textContent='İşleniyor…';b.disabled=true;
+  setTimeout(()=>{cart=[];coupon=false;ST.removeItem('mw_cp');save();go('#/tamam')},1200);
+}
+function pageOk(){
+  const o=lastOrder;if(!o)return pageHome();
+  return `<div class="wrap"><div class="ok fade">${stepsTop(3)}
+   <div class="ic">${IC.check}</div>
+   <h1>Siparişiniz alındı!</h1>
+   <p style="color:var(--muted)">Teşekkür ederiz. Sipariş özetiniz <b>${esc(o.email||'')}</b> adresine gönderildi. Çiçeğiniz hazırlandığında fotoğrafı WhatsApp'tan onayınıza sunulacak.</p>
+   <div class="ono">Sipariş No: ${o.no}</div>
+   <div class="track"><div class="on"><b>✓</b>Alındı</div><div><b>2</b>Hazırlanıyor</div><div><b>3</b>Fotoğraf onayı</div><div><b>4</b>Yolda</div><div><b>5</b>Teslim edildi</div></div>
+   <div class="panel" style="text-align:left">
+    ${o.items.map(i=>`<div class="ln" style="display:flex;justify-content:space-between;padding:6px 0"><span>${i.q} × ${i.n}</span><b>${fmt(i.t)}</b></div>`).join('')}
+    <div style="border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-size:13px;color:#5a4d52">
+     <div>Alıcı: <b>${esc(o.rname)}</b> · ${esc(o.region)}</div><div>Teslimat: ${o.day} · ${esc(o.slot)}</div><div>Ödeme: ${o.pay==='eft'?'Havale / EFT':'Kredi kartı'}</div></div>
+    <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:600;margin-top:10px"><span>Toplam</span><span>${fmt(o.total)}</span></div>
+   </div>
+   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-wine" href="#/">Alışverişe devam et</a><button class="btn btn-line" onclick="window.print()">Yazdır</button></div>
+  </div></div>`;
+}
+
+/* ============ UI helpers ============ */
+function openDrawer(w){closeAll(true);$('#ov').classList.add('on');if(w==='cart'){renderCart();$('#cartDrawer').classList.add('on')}else $('#menuDrawer').classList.add('on')}
+function openModal(w){closeAll(true);$('#ov').classList.add('on');$('#'+w+'Modal').classList.add('on')}
+function openSearch(){openModal('search');setTimeout(()=>$('#sq').focus(),50);doSearch()}
+function closeAll(){document.querySelectorAll('.drawer,.modal,#ov').forEach(x=>x.classList.remove('on'))}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeAll()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+function doSearch(){
+  const q=$('#sq').value.trim().toLocaleLowerCase('tr');
+  const r=q?P.filter(p=>p.n.toLocaleLowerCase('tr').includes(q)||CATS.find(c=>c.id===p.c).name.toLocaleLowerCase('tr').includes(q)):P.slice(0,5);
+  $('#sres').innerHTML=(q?'':'<div class="kicker" style="margin:4px 8px">Popüler</div>')+(r.length?r.map(p=>`<a href="#/urun/${p.id}" onclick="closeAll()">${im(p.i[0],120,p.id)}<div><div style="font-size:13px">${p.n}</div><b>${fmt(p.p)}</b></div></a>`).join(''):'<p class="empty" style="padding:20px">Sonuç bulunamadı.</p>');
+}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
+function go(h){location.hash=h}
+
+/* nav */
+const NAV=[['#/kategori/guller','Güller'],['#/kategori/buketler','Buketler'],['#/kategori/orkideler','Orkideler'],['#/kategori/kutuda','Kutuda Çiçekler'],['#/kategori/aranjman','Aranjmanlar'],['#/kategori/cikolata','Çiçek & Çikolata'],['#/kategori/saksi','Saksı Bitkileri']];
+$('#nav').innerHTML=NAV.map(n=>`<a href="${n[0]}">${n[1]}</a>`).join('');
+$('#mnav').innerHTML='<a href="#/" onclick="closeAll()">Ana Sayfa</a>'+CATS.map(c=>`<a href="#/kategori/${c.id}" onclick="closeAll()">${c.name}</a>`).join('')+'<a href="#/sepet" onclick="closeAll()">Sepetim</a><a href="#" onclick="openModal(\'login\');return false">Üyelik</a>';
+$('#fcats').innerHTML=CATS.map(c=>`<a href="#/kategori/${c.id}">${c.name}</a>`).join('');
+
+/* router */
+function route(){
+  const h=location.hash.replace(/^#\/?/,'');const [a,b]=h.split('/');
+  let html;
+  if(a==='kategori')html=pageCat(b||'tum');
+  else if(a==='urun')html=pageProduct(b);
+  else if(a==='sepet')html=pageCart();
+  else if(a==='odeme')html=pageCheckout();
+  else if(a==='tamam')html=pageOk();
+  else html=pageHome();
+  $('#app').innerHTML=html;
+  if(a==='kategori')drawCat(b||'tum');
+  document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#/'+h));
+}
+let lastPath='';
+window.addEventListener('hashchange',()=>{route();const p=location.hash.split('/').slice(0,3).join('/');if(p!==lastPath)window.scrollTo({top:0});lastPath=p});
+route();renderBadge();
+if(!SS.getItem('mw_promo')){setTimeout(()=>{if(!document.querySelector('.drawer.on,.modal.on')){openModal('promo');SS.setItem('mw_promo',1)}},6000)}
+</script>
+</body>
+</html>
